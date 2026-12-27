@@ -176,10 +176,24 @@ const SettingsSection = React.forwardRef(function SettingsSection(
     );
   };
 
-  const saveLingvaInstance = () => {
+  const saveLingvaInstance = async () => {
     const trimmed = lingvaInstance.trim().replace(/\/+$/, "");
+    const instance = trimmed || "https://lingva.dialectapp.org";
+    // Custom Lingva instances live on arbitrary hosts, so request host
+    // access for that one origin at save time (optional_host_permissions).
+    try {
+      const origin = new URL(instance).origin + "/*";
+      const granted = await chrome.permissions.request({ origins: [origin] });
+      if (!granted) {
+        setTranslateMsg({ text: "Host permission was not granted, so this instance cannot be reached.", color: "#c0392b" });
+        return;
+      }
+    } catch (e) {
+      setTranslateMsg({ text: "That doesn't look like a valid instance URL.", color: "#c0392b" });
+      return;
+    }
     chrome.storage.sync.set(
-      { vocabcatcher_translate_lingva_instance: trimmed || "https://lingva.dialectapp.org" },
+      { vocabcatcher_translate_lingva_instance: instance },
       () => setTranslateMsg({ text: "Saved.", color: "#1f9d55" }),
     );
   };
