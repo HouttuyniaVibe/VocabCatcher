@@ -3,16 +3,41 @@
   "name": "VocabCatcher - Unknown Word Collector",
   "version": "1.0.0",
   "description": "Select any English word or phrase, save it with context, and sync to Google Sheets.",
-  "permissions": ["contextMenus", "storage", "activeTab", "scripting", "alarms", "sidePanel", "tabs", "downloads"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "alarms",
+    "sidePanel",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://api.mymemory.translated.net/*",
+    "https://translate.googleapis.com/*",
+    "https://fanyi-api.baidu.com/*",
+    "https://openapi.youdao.com/*",
+    "https://api-free.deepl.com/*",
+    "https://api.deepl.com/*",
+    "https://lingva.dialectapp.org/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["common.js", "content.js"],
-      "css": ["content.css"]
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "common.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
     }
   ],
   "action": {
@@ -25,5 +50,8 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
 }
