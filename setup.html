@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocabCatcher Setup</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1a1a1a}h1{font-size:28px}h2{font-size:20px;margin-top:32px}code{background:#f2f2f2;padding:1px 5px;border-radius:4px}</style>
+</head>
+<body>
+<h1>VocabCatcher Setup</h1>
+<p>VocabCatcher saves your words to a Google Sheet in <strong>your own</strong> Google account. This one-time setup takes about 10 minutes. The translation preview works without setup; setup is only needed for saving words.</p>
+
+<h2>Step 1 — Create the Google Sheet backend</h2>
+<ol>
+<li>Go to <a href="https://sheets.google.com">sheets.google.com</a> and create a new blank spreadsheet. Name it whatever you like (e.g. "My Vocabulary").</li>
+<li>In the sheet, go to <strong>Extensions → Apps Script</strong>.</li>
+<li>Delete any placeholder code, then paste in the contents of <a href="Code.gs">Code.gs</a>.</li>
+<li>Click <strong>Deploy → New deployment</strong>. Click the gear icon next to "Select type" and choose <strong>Web app</strong>.</li>
+<li>Description: anything, e.g. "VocabCatcher receiver". <strong>Execute as:</strong> Me. <strong>Who has access:</strong> Anyone. This only allows writing to your sheet via this specific script URL; it does not expose the sheet itself.</li>
+<li>Click <strong>Deploy</strong> and approve the authorization (it is your own script, running under your own account).</li>
+<li>Copy the <strong>Web app URL</strong> (starts with <code>https://script.google.com/macros/s/...</code>).</li>
+</ol>
+
+<h2>Step 2 — Connect the extension</h2>
+<ol>
+<li>Click the VocabCatcher icon in the Chrome toolbar.</li>
+<li>Paste the Web app URL into the input field and click <strong>Save</strong>.</li>
+<li>The status dot turns green once configured.</li>
+</ol>
+
+<h2>Using it</h2>
+<ul>
+<li>Highlight any word or phrase on a webpage, then click <strong>+ Save word</strong>, or click <strong>🔊 Translate</strong> to hear it and preview the Chinese translation first.</li>
+<li>Or right-click a selection and choose <strong>Save to VocabCatcher</strong>.</li>
+<li>Open the popup anytime to see recent saves, check sync status, or add a word manually.</li>
+<li>Saved words appear in a <strong>VocabCatcher</strong> tab in your sheet with date, word, context clause, definition and Chinese translation.</li>
+</ul>
+</body>
+</html>
